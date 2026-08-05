@@ -1,15 +1,3 @@
-# Built update sets
-dist/
-
-# Node
-node_modules/
-npm-debug.log*
-.npm/
-
-# Python
-__pycache__/
-*.pyc
-
 # Editors and operating systems
 .vscode/
 .idea/

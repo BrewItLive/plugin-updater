@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Plugin Updater
+
+  Everything needed to run the job, in one file: the system property that decides
+  which applications are in scope, the outbound REST message and its POST method,
+  the two request headers, and the scheduled job itself.
+
+  Import it through Retrieved Update Sets, or from any list view with
+  right click the header > Import XML. See README.md.
+-->
+<unload unload_date="2026-08-05 00:00:00">
+<sys_properties action="INSERT_OR_UPDATE">
+<choices/>
+<description>Encoded query run against sys_store_app to decide which applications the Plugin Updater job is allowed to update. The job stops and logs an error while this is empty, because an empty query would match every installed application. Example: active=true^nameSTARTSWITHIntegration Hub</description>
+<ignore_cache>false</ignore_cache>
+<is_private>false</is_private>
+<name>plugin_updater.cicd.plugin.query</name>
+<read_roles>admin</read_roles>
+<suffix>cicd.plugin.query</suffix>
+<sys_class_name>sys_properties</sys_class_name>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-08-05 00:00:00</sys_created_on>
+<sys_id>8c30d7b1e69f425a93d17c0e5b842f16</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_name>plugin_updater.cicd.plugin.query</sys_name>
+<sys_package display_value="Global" source="global">global</sys_package>
+<sys_policy/>
+<sys_scope display_value="Global">global</sys_scope>
+<sys_update_name>sys_properties_8c30d7b1e69f425a93d17c0e5b842f16</sys_update_name>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-08-05 00:00:00</sys_updated_on>
+<type>string</type>
+<value/>
+<write_roles>admin</write_roles>
+</sys_properties>
+<sys_rest_message action="INSERT_OR_UPDATE">
+<access>public</access>
+<authentication_type>basic</authentication_type>
+<basic_auth_profile display_value=""/>
+<description>Outbound REST message used by the Plugin Updater job to reach the CI/CD API. Point the basic auth profile at a credential for an integration user holding the sn_cicd.sys_ci_automation role.</description>
+<enforce_security>true</enforce_security>
+<mid_selection>auto</mid_selection>
+<name>Plugin Updater CI/CD</name>
+<rest_endpoint>https://instance.service-now.com/api/sn_cicd/v1</rest_endpoint>
+<sys_class_name>sys_rest_message</sys_class_name>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-08-05 00:00:00</sys_created_on>
+<sys_id>7a4c9e15d3b2470e8f61c0a94b7d3e28</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_name>Plugin Updater CI/CD</sys_name>
+<sys_package display_value="Global" source="global">global</sys_package>
+<sys_policy/>
+<sys_scope display_value="Global">global</sys_scope>
+<sys_update_name>sys_rest_message_7a4c9e15d3b2470e8f61c0a94b7d3e28</sys_update_name>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-08-05 00:00:00</sys_updated_on>
+<use_basic_auth>true</use_basic_auth>
+<use_mid>false</use_mid>
+<use_mutual_auth>false</use_mutual_auth>
+</sys_rest_message>
+<sys_rest_message_fn action="INSERT_OR_UPDATE">
+<authentication_type>inherit_from_parent</authentication_type>
+<content/>
+<function_name>POST Plugin Update</function_name>
+<http_method>post</http_method>
+<http_timeout>60</http_timeout>
+<mid_selection>auto</mid_selection>
+<rest_endpoint>https://instance.service-now.com/api/sn_cicd/v1/app/batch/install</rest_endpoint>
+<rest_message display_value="Plugin Updater CI/CD">7a4c9e15d3b2470e8f61c0a94b7d3e28</rest_message>
+<sys_class_name>sys_rest_message_fn</sys_class_name>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-08-05 00:00:00</sys_created_on>
+<sys_id>1d8b6f30a2c54e97b3d0f81e6c495a72</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_name>POST Plugin Update</sys_name>
+<sys_package display_value="Global" source="global">global</sys_package>
+<sys_policy/>
+<sys_scope display_value="Global">global</sys_scope>
+<sys_update_name>sys_rest_message_fn_1d8b6f30a2c54e97b3d0f81e6c495a72</sys_update_name>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-08-05 00:00:00</sys_updated_on>
+<use_basic_auth>false</use_basic_auth>
+<use_mutual_auth>false</use_mutual_auth>
+</sys_rest_message_fn>
+<sys_rest_message_fn_headers action="INSERT_OR_UPDATE">
+<name>Content-Type</name>
+<rest_message_function display_value="POST Plugin Update">1d8b6f30a2c54e97b3d0f81e6c495a72</rest_message_function>
+<sys_class_name>sys_rest_message_fn_headers</sys_class_name>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-08-05 00:00:00</sys_created_on>
+<sys_id>5e2a0c76b4f14d83a7e9210d6f38b5c1</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_name>Content-Type</sys_name>
+<sys_package display_value="Global" source="global">global</sys_package>
+<sys_policy/>
+<sys_scope display_value="Global">global</sys_scope>
+<sys_update_name>sys_rest_message_fn_headers_5e2a0c76b4f14d83a7e9210d6f38b5c1</sys_update_name>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-08-05 00:00:00</sys_updated_on>
+<value>application/json</value>
+</sys_rest_message_fn_headers>
+<sys_rest_message_fn_headers action="INSERT_OR_UPDATE">
+<name>Accept</name>
+<rest_message_function display_value="POST Plugin Update">1d8b6f30a2c54e97b3d0f81e6c495a72</rest_message_function>
+<sys_class_name>sys_rest_message_fn_headers</sys_class_name>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-08-05 00:00:00</sys_created_on>
+<sys_id>9b7d3e284a1c46f5b820d7c93e6a1f0d</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_name>Accept</sys_name>
+<sys_package display_value="Global" source="global">global</sys_package>
+<sys_policy/>
+<sys_scope display_value="Global">global</sys_scope>
+<sys_update_name>sys_rest_message_fn_headers_9b7d3e284a1c46f5b820d7c93e6a1f0d</sys_update_name>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-08-05 00:00:00</sys_updated_on>
+<value>application/json</value>
+</sys_rest_message_fn_headers>
+<sysauto_script action="INSERT_OR_UPDATE">
+<active>true</active>
+<advanced>false</advanced>
+<business_calendar display_value=""/>
+<condition/>
+<conditional>false</conditional>
+<entered_run_end/>
+<entered_run_start/>
+<entered_time>1970-01-01 00:00:00</entered_time>
+<max_drift/>
+<name>Plugin Updater - Update Plugins</name>
+<offset/>
+<offset_type>0</offset_type>
+<repeat_every/>
+<run_as display_value="System Administrator">6816f79cc0a8016401c5a33be04be441</run_as>
+<run_as_tz/>
+<run_dayofmonth>1</run_dayofmonth>
+<run_dayofweek>1</run_dayofweek>
+<run_daysofweek/>
+<run_end/>
+<run_month/>
+<run_period/>
+<run_start>2026-08-05 06:00:00</run_start>
+<run_time>1970-01-01 06:00:00</run_time>
+<run_type>on_demand</run_type>
+<run_weekinmonth/>
+<script><![CDATA[// Finds installed store applications that are behind their latest published
+// version and asks the CI/CD API to install the newer versions in one batch.
+//
+// Which applications are in scope is decided by the system property named
+// below. Everything else is configured by the three variables here. Set
+// DRY_RUN to true to see what the job would send without sending it.
+
+var DRY_RUN = false;
+var LOAD_DEMO_DATA = false;
+var BATCH_NAME = 'Update Apps';
+
+var QUERY_PROPERTY = 'plugin_updater.cicd.plugin.query';
+var LOG_PREFIX = '[PluginUpdater] ';
+
+var encodedQuery = gs.getProperty(QUERY_PROPERTY, '');
+
+if (!encodedQuery) {
+    // Without this guard an empty query would match every installed application.
+    gs.error(LOG_PREFIX + 'The system property ' + QUERY_PROPERTY + ' is empty. The run was ' +
+        'stopped, because an empty query would match every installed application.');
+} else {
+    var apps = [];
+    var seen = {};
+
+    var grApp = new GlideRecord('sys_store_app');
+    grApp.addEncodedQuery(encodedQuery);
+    grApp.orderBy('name');
+    grApp.orderBy('version');
+    grApp.query();
+
+    while (grApp.next()) {
+        var name = grApp.getValue('name');
+        if (seen[name]) {
+            continue;
+        }
+        seen[name] = true;
+
+        var installedVersion = grApp.getValue('version');
+        var latestVersion = grApp.getValue('latest_version');
+        if (!latestVersion || latestVersion == installedVersion) {
+            continue;
+        }
+
+        apps.push({
+            displayName: name,
+            id: grApp.getUniqueValue(),
+            load_demo_data: LOAD_DEMO_DATA,
+            type: 'application',
+            requested_version: latestVersion
+        });
+    }
+
+    if (apps.length === 0) {
+        gs.info(LOG_PREFIX + 'Every application matched by the query is already on its latest version.');
+    } else {
+        var payload = JSON.stringify({
+            name: BATCH_NAME,
+            packages: apps
+        });
+        gs.info(LOG_PREFIX + 'Found ' + apps.length + ' application(s) to update: ' + payload);
+
+        if (DRY_RUN) {
+            gs.info(LOG_PREFIX + 'Dry run is on, so no request was sent.');
+        } else {
+            var request = new sn_ws.RESTMessageV2('Plugin Updater CI/CD', 'POST Plugin Update');
+            request.setEndpoint('https://' + gs.getProperty('instance_name') +
+                '.service-now.com/api/sn_cicd/v1/app/batch/install');
+            request.setRequestBody(payload);
+
+            try {
+                var response = request.execute();
+                var status = response.getStatusCode();
+                var body = response.getBody();
+
+                if (status >= 200 && status < 300) {
+                    // A 2xx only means the batch was accepted. Follow the link in
+                    // the body to see how each application actually fared.
+                    gs.info(LOG_PREFIX + 'The batch install was accepted.\n Status: ' + status +
+                        '\n Body: ' + body);
+                } else {
+                    gs.error(LOG_PREFIX + 'The batch install was rejected.\n Status: ' + status +
+                        '\n Body: ' + body);
+                }
+            } catch (ex) {
+                gs.error(LOG_PREFIX + 'The batch install request could not be sent: ' + ex.message);
+            }
+        }
+    }
+}]]></script>
+<sys_class_name>sysauto_script</sys_class_name>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-08-05 00:00:00</sys_created_on>
+<sys_id>650e558d0fc972145831370900d1b28b</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_name>Plugin Updater - Update Plugins</sys_name>
+<sys_package display_value="Global" source="global">global</sys_package>
+<sys_policy/>
+<sys_scope display_value="Global">global</sys_scope>
+<sys_update_name>sysauto_script_650e558d0fc972145831370900d1b28b</sys_update_name>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-08-05 00:00:00</sys_updated_on>
+<time_zone/>
+<upgrade_safe>false</upgrade_safe>
+</sysauto_script>
+</unload>
