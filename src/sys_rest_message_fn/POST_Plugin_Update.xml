@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<unload unload_date="2026-08-05 00:00:00">
+<sys_rest_message_fn action="INSERT_OR_UPDATE">
+<authentication_type>inherit_from_parent</authentication_type>
+<content/>
+<function_name>POST Plugin Update</function_name>
+<http_method>post</http_method>
+<http_timeout>60</http_timeout>
+<mid_selection>auto</mid_selection>
+<rest_endpoint>https://instance.service-now.com/api/sn_cicd/v1/app/batch/install</rest_endpoint>
+<rest_message display_value="Plugin Updater CI/CD">7a4c9e15d3b2470e8f61c0a94b7d3e28</rest_message>
+<sys_class_name>sys_rest_message_fn</sys_class_name>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-08-05 00:00:00</sys_created_on>
+<sys_id>1d8b6f30a2c54e97b3d0f81e6c495a72</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_name>POST Plugin Update</sys_name>
+<sys_package display_value="Global" source="global">global</sys_package>
+<sys_policy/>
+<sys_scope display_value="Global">global</sys_scope>
+<sys_update_name>sys_rest_message_fn_1d8b6f30a2c54e97b3d0f81e6c495a72</sys_update_name>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-08-05 00:00:00</sys_updated_on>
+<use_basic_auth>false</use_basic_auth>
+<use_mutual_auth>false</use_mutual_auth>
+</sys_rest_message_fn>
+</unload>

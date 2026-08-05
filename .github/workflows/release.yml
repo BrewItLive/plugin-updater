@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and attach the update set
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Confirm the tag matches package.json
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          version="$(node -p "require('./package.json').version")"
+          if [ "$tag" != "$version" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $version."
+            exit 1
+          fi
+          echo "Releasing version $version."
+
+      - name: Build and validate
+        run: npm test
+
+      - name: Create the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.xml
+          generate_release_notes: true
+          body: |
+            Import `plugin-updater-${{ github.ref_name }}-update-set.xml` through
+            **System Update Sets > Retrieved Update Sets > Import Update Set from XML**,
+            then preview and commit it.
+
+            The credential and the query property still have to be set by hand.
+            See `docs/installation.md`.

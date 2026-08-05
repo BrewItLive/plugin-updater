@@ -1,0 +1,23 @@
+# Built update sets
+dist/
+
+# Node
+node_modules/
+npm-debug.log*
+.npm/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Never commit credentials or instance specific exports
+*.credentials
+*.local.xml
+.env

@@ -1,0 +1,23 @@
+{
+  "name": "plugin-updater",
+  "version": "1.0.0",
+  "description": "A ServiceNow scheduled job that finds installed store applications running behind their latest published version and asks the CI/CD API to update them in one batch.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-update-set.js",
+    "check": "node scripts/check-scripts.js",
+    "validate": "python scripts/validate_xml.py",
+    "test": "npm run check && npm run build && npm run validate"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "servicenow",
+    "cicd",
+    "update-set",
+    "scheduled-job",
+    "plugin-management"
+  ]
+}

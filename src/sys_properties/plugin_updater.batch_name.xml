@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<unload unload_date="2026-08-05 00:00:00">
+<sys_properties action="INSERT_OR_UPDATE">
+<choices/>
+<description>Name given to the batch install request, which is how the run shows up in the CI/CD progress records.</description>
+<ignore_cache>false</ignore_cache>
+<is_private>false</is_private>
+<name>plugin_updater.batch_name</name>
+<read_roles>admin</read_roles>
+<suffix>batch_name</suffix>
+<sys_class_name>sys_properties</sys_class_name>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-08-05 00:00:00</sys_created_on>
+<sys_id>0d5c83af2e6b41929c7e10b45d8f3a67</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_name>plugin_updater.batch_name</sys_name>
+<sys_package display_value="Global" source="global">global</sys_package>
+<sys_policy/>
+<sys_scope display_value="Global">global</sys_scope>
+<sys_update_name>sys_properties_0d5c83af2e6b41929c7e10b45d8f3a67</sys_update_name>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-08-05 00:00:00</sys_updated_on>
+<type>string</type>
+<value>Update Apps</value>
+<write_roles>admin</write_roles>
+</sys_properties>
+</unload>
