@@ -1,0 +1,13 @@
+# Normalise to LF in the repository so diffs stay readable across platforms.
+* text=auto eol=lf
+
+# ServiceNow exports and the scripts are compared line by line, so keep them LF.
+*.xml text eol=lf
+*.js  text eol=lf
+*.py  text eol=lf
+*.md  text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+
+# Do not let the built update set clutter language statistics or diffs.
+dist/** linguist-generated=true
