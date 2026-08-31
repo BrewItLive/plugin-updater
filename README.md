@@ -9,6 +9,10 @@ system property and a credential that were never shipped with it, so it could no
 actually be installed anywhere. [plugin-update-job.xml](plugin-update-job.xml)
 holds the job and everything it needs, in one file.
 
+That file is the whole repository, alongside a licence and this README. There is
+no build step, nothing to install locally, and no update set to generate. You
+download the XML and import it.
+
 ## What is in the file
 
 | Table | Record |
@@ -40,13 +44,14 @@ link you can follow to watch the progress.
 You need the `admin` role, and you should do this on a sub-production instance
 first.
 
-Import [plugin-update-job.xml](plugin-update-job.xml) either way you prefer:
+[plugin-update-job.xml](plugin-update-job.xml) is a plain record export rather
+than an update set, so it goes in through **Import XML**. Open any list view,
+right click the column header, choose **Import XML**, and pick the file. It holds
+six records across five tables and the importer places each one by the table it
+names, so it does not matter which list you start from.
 
-- **System Update Sets > Retrieved Update Sets > Import Update Set from XML**,
-  then preview and commit it.
-- Or from any list view, right click the header and choose **Import XML**. The
-  file holds records for five tables, and the importer places each one by the
-  table it names, so it does not matter which list you start from.
+**System Update Sets > Retrieved Update Sets** will not accept this file. That
+menu expects an update set export, and nothing here produces one.
 
 Then do the two things that cannot live in a repository.
 
